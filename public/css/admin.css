@@ -1,0 +1,75 @@
+.sidebar {
+    width: 240px;
+    background-color: #0e0e0f;
+    color: white;
+    min-height: 100vh;
+}
+.sidebar a {
+    color: #ddd;
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+.sidebar a:hover {
+    background-color: #495057;
+}
+aside.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16rem; /* 64 = 16rem */
+    height: 100vh; /* full viewport height */
+    background-color: #0e0e0f;
+    color: white;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding-top: 1rem;
+}
+aside.sidebar nav a.nav-link {
+    color: #ddd;
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+aside.sidebar nav a.nav-link:hover,
+aside.sidebar nav a.nav-link.active {
+    background-color: #495057;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+}
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+}
+.main-content {
+    margin-left: 16rem; /* same as sidebar width */
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 70px; /* height of navbar + some spacing */
+}
+
+.lesson-card {
+        display: flex;
+        flex-direction: column;
+        height: 450px;
+    }
+    .lesson-card .card-body {
+        flex-grow: 1;
+    }
+    .video-preview {
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center; /* center horizontally */
+        align-items: center;     /* center vertically */
+        background: #000;        /* black background for letterboxing */
+    }
+    .video-preview video {
+        max-width: 100%; /* responsive to container */
+        height: 200px;
+    }

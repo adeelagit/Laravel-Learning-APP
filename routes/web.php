@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\GameController;
+use App\Http\Controllers\Admin\PracticeQuestionController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\LessonContentController;
@@ -55,8 +57,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         return App\Models\Topic::where('grade_id', $gradeId)->get();
     });
 
-    Route::resource('/courses', CourseController::class);
+    Route::resource('practice-questions', PracticeQuestionController::class);
     Route::resource('/quizzes', QuizController::class);
+    Route::resource('games', GameController::class);
+
+    Route::resource('/courses', CourseController::class);
 });
 
 Route::middleware(['auth', 'role:student'])->group(function () {

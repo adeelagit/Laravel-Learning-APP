@@ -1,33 +1,47 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Quizzes') }}
-        </h2>
-    </x-slot>
+@extends('admin.dashboard')
 
-    {{-- Sidebar --}}
-    <x-slot name="sidebar">
-        @include('layouts.admin-sidebar')
-    </x-slot>
+@section('content')
+<div class="container mt-4">
+    <h2>Quizzes</h2>
 
-    <div class="p-6">
-        <h2 class="text-2xl font-bold mb-4">All Quizzes</h2>
-        <a href="{{ route('admin.quizzes.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">+ New Quiz</a>
+    <a href="{{ route('admin.quizzes.create') }}" class="btn btn-primary mb-3">Add New Quiz</a>
 
-        <ul class="mt-4">
-            @foreach ($quizzes as $quiz)
-                <li class="border p-3 mb-2 flex justify-between items-center bg-white">
-                    <span>{{ $quiz->title }}</span>
-                    <div>
-                        <a href="{{ route('admin.quizzes.edit', $quiz->id) }}" class="text-blue-600 mr-2">Edit</a>
-                        <form action="{{ route('admin.quizzes.destroy', $quiz->id) }}" method="POST" class="inline">
+    @if($quizzes->count())
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Grade</th>
+                    <th>Topic</th>
+                    <th>Number of Questions</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($quizzes as $quiz)
+                <tr>
+                    <td>{{ $quiz->title }}</td>
+                    <td>{{ $quiz->grade->name }}</td>
+                    <td>{{ $quiz->topic->title }}</td>
+                    <td>{{ $quiz->questions->count() }}</td>
+                    <td>
+                        <a href="{{ route('admin.quizzes.edit', $quiz->id) }}" class="btn btn-sm btn-warning">Edit</a>
+
+                        <form action="{{ route('admin.quizzes.destroy', $quiz->id) }}" method="POST" style="display:inline-block" onsubmit="return confirm('Delete this quiz?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-red-600">Delete</button>
+                            <button class="btn btn-sm btn-danger">Delete</button>
                         </form>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
-    </div>
-</x-app-layout>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        {{ $quizzes->links() }}
+
+    @else
+        <p>No quizzes found.</p>
+    @endif
+</div>
+@endsection

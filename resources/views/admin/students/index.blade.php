@@ -1,28 +1,31 @@
 @extends('admin.dashboard')
 
 @section('content')
-<div class="d-flex justify-content-between mb-3">
-    <h4>Student Management</h4>
-    <a class="btn btn-success" id="exportBtn">Export to Excel</a>
+    <div class="bg-white p-3 rounded shadow">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>Student Management</h4>
+            <a class="btn btn-success" id="exportBtn">Export to Excel</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <table class="table" id="students-table">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Grade</th>
+                            <th>Progress</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                            <th class="noExl" style="width:160px;">Actions</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
 </div>
 
-<div class="card">
-    <div class="card-body">
-        <table class="table" id="students-table">
-            <thead class="table-primary">
-                <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Grade</th>
-                    <th>Progress</th>
-                    <th>Last Login</th>
-                    <th>Status</th>
-                    <th class="noExl">Actions</th>
-                </tr>
-            </thead>
-        </table>
-    </div>
-</div>
 @endsection
 
 @section('customJs')

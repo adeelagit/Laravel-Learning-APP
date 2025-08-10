@@ -1,7 +1,7 @@
 @extends('admin.dashboard')
 
 @section('content')
-<div class="container mt-4">
+<div class="bg-white p-3 rounded shadow">
     <h4>Edit Student</h4>
 
     <form method="POST" action="{{ route('admin.students.update', encrypt($student->id)) }}">

@@ -17,4 +17,9 @@ class LessonContent extends Model
     public function topic(){
         return $this->belongsTo(Topic::class);
     }
+
+    public function skillType()
+    {
+        return $this->belongsTo(SkillType::class);
+    }
 }

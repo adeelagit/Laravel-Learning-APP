@@ -1,14 +1,14 @@
 @extends('admin.dashboard')
 
 @section('content')
-<div class="container mt-5">
+<div class="bg-white p-3 rounded shadow">
     <h2>Edit Lesson Content</h2>
 
     <form action="{{ route('admin.lesson-content.update', $content->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
-        <div class="mb-3">
+        <div class="mb-3 mt-4">
             <label for="title" class="form-label">Content Title</label>
             <input type="text" name="title" id="title" class="form-control" value="{{ old('title', $content->title) }}" required>
             @error('title') <small class="text-danger">{{ $message }}</small> @enderror
@@ -25,6 +25,28 @@
             @error('grade_id') <small class="text-danger">{{ $message }}</small> @enderror
         </div>
 
+        <div class="mb-3">
+                <label for="skill_type_id" class="form-label">Skill Type</label>
+
+                <select name="skill_type_id" class="form-select" required>
+                    @foreach($skillTypes as $skill)
+                        <option value="{{ $skill->id }}" {{ old('skill_type_id', $content->skill_type_id ?? '') == $skill->id ? 'selected' : '' }}>
+                            {{ $skill->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="difficulty_level" class="form-label">Level</label>
+                <select name="difficulty_level" class="form-select" required>
+                    @foreach(['Easy', 'Medium', 'Hard'] as $level)
+                        <option value="{{ $level }}" {{ old('difficulty_level', $content->difficulty_level ?? '') == $level ? 'selected' : '' }}>
+                            {{ $level }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            
         <div class="mb-3">
             <label for="topic_id" class="form-label">Topic</label>
             <select name="topic_id" id="topic_id" class="form-control" required>

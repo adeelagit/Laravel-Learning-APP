@@ -27,9 +27,17 @@
             <i class="fas fa-file-upload"></i> Lesson Content
         </a>
 
+        <a href="{{ route('admin.practice-questions.index') }}" class="nav-link {{ request()->routeIs('admin.practice-questions.*') ? 'active fw-bold bg-white text-dark rounded' : '' }}">
+            <i class="fas fa-question-circle"></i> Practice Questions
+        </a>
 
+        <a href="{{ route('admin.quizzes.index') }}" class="nav-link {{ request()->routeIs('admin.quizzes.*') ? 'active fw-bold bg-white text-dark rounded' : '' }}">
+            <i class="fas fa-list-alt"></i> Quizzes
+        </a>
 
-
+        <a href="{{ route('admin.games.index') }}" class="nav-link {{ request()->routeIs('admin.games.*') ? 'active fw-bold bg-white text-dark rounded' : '' }}">
+            <i class="fas fa-gamepad"></i> Games
+        </a>
 
         {{-- <a href="{{ route('admin.courses.index') }}"
            class="block py-2 px-4 rounded hover:bg-indigo-100 {{ request()->routeIs('admin.courses.*') ? 'bg-indigo-200 font-semibold' : '' }}">

@@ -8,63 +8,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-        }
-        .sidebar {
-            width: 240px;
-            background-color: #0e0e0f;
-            color: white;
-            min-height: 100vh;
-        }
-        .sidebar a {
-            color: #ddd;
-            display: block;
-            padding: 10px 20px;
-            text-decoration: none;
-        }
-        .sidebar a:hover {
-            background-color: #495057;
-        }
-        .content {
-            flex: 1;
-            background-color: #f8f9fa;
-        }
-        .navbar {
-            background-color: #fff;
-            border-bottom: 1px solid #ddd;
-        }
-    </style>
+    <link href="{{ asset('css/admin.css') }}" rel="styleSheet">
 </head>
 <body>
 
     <!-- Sidebar -->
-    <div class="sidebar">
+    <aside class="sidebar">
         @include('layouts.admin-sidebar')
-    </div>
+    </aside>
+
+     <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white border-bottom" style="left: 16rem; width: calc(100% - 16rem); z-index: 1100;">
+        <div class="container-fluid">
+            <span class="navbar-brand">Dashboard</span>
+            <div class="dropdown ms-auto">
+                <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown">
+                    Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
     <!-- Main Content -->
-    <div class="content">
-        <!-- Top Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container-fluid">
-                <span class="navbar-brand">Dashboard</span>
-                <div class="dropdown ms-auto">
-                    <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown">
-                        Admin
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                        <li><a class="dropdown-item" href="#">Profile</a></li>
-                        <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
+    <div class="main-content">
         <!-- Page Content -->
         <main class="p-4">
             @if(session('success'))
