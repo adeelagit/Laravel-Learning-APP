@@ -1,0 +1,82 @@
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+}
+.sidebar a {
+    color: white;
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+.sidebar a:hover {
+    background-color: #495057;
+}
+aside{
+    width: 16rem; 
+    height: 100vh; 
+    position: fixed;
+    background: -webkit-linear-gradient(180deg, #f3558e , #581b98);
+}
+aside.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16rem; /* 64 = 16rem */
+    height: 100vh; /* full viewport height */
+    background-color: #0e0e0f;
+    color: white;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding-top: 1rem;
+}
+aside.sidebar nav a.nav-link {
+    color: #ddd;
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+aside.sidebar nav a.nav-link:hover,
+aside.sidebar nav a.nav-link.active {
+    background-color: #495057;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+}
+.navbar {
+    left: 16rem; 
+    width: calc(100% - 16rem); 
+    height: 80px;
+    z-index: 1100;
+    background: -webkit-linear-gradient(180deg, #581b98, #f3558e);
+}
+.main-content {
+    margin-left: 16rem; /* same as sidebar width */
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 70px; /* height of navbar + some spacing */
+}
+
+.game-card {
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%; /* make cards equal height within row */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.card-text {
+    flex-grow: 1; 
+}

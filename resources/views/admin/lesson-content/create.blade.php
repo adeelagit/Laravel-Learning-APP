@@ -4,10 +4,6 @@
 <div class="container mt-4">
     <h2>Upload Lesson Content</h2>
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
     <div class="bg-white p-3 rounded shadow">
         <form action="{{ route('admin.lesson-content.store') }}" method="POST" enctype="multipart/form-data">
             @csrf

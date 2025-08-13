@@ -48,6 +48,10 @@ class User extends Authenticatable
         return ($this->status == 1) ? 'Active':'InInactive';
     }
 
+    public function practiceAttempts(){
+        return $this->hasMany(\App\Models\PracticeQuestionAttempt::class, 'student_id');    
+    }
+
     protected $appends = ['status_text'];
     protected $dates = ['last_login'];
 }

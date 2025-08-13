@@ -67,4 +67,14 @@ class GameController extends Controller
 
         return redirect()->route('admin.games.index')->with('success', 'Game deleted successfully.');
     }
+
+    // Student: View games by grade
+    public function studentGames()
+    {
+        $studentGrade = auth()->user()->grade;
+        $studentGradeId = grade::where('name',$studentGrade)->pluck('id');
+        $games = Game::where('grade_id', $studentGradeId)->get();
+
+        return view('student.games.index', compact('games'));
+    }
 }

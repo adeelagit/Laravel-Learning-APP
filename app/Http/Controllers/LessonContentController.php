@@ -130,4 +130,21 @@ class LessonContentController extends Controller
 
         return redirect()->route('admin.lesson-content.index')->with('success', 'Lesson content deleted successfully!');
     }
+
+    // Student: view lessons by grade
+    public function studentLessons(Request $request)
+    {
+        $studentGrade = auth()->user()->grade;
+        $studentGradeId = grade::where('name',$studentGrade)->pluck('id');
+        $query = LessonContent::where('grade_id', $studentGradeId);
+
+        if($request->topic_id){
+            $query->where('topic_id', $request->topic_id);
+        }
+
+        $lessons = $query->with('topic')->get();
+        $topics = Topic::all();
+
+        return view('student.lessons.index', compact('lessons','topics'));
+    }
 }

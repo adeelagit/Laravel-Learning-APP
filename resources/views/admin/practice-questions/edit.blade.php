@@ -4,74 +4,96 @@
 <div class="container mt-4">
     <h2>Edit Practice Question</h2>
 
-    <form action="{{ route('admin.practice-questions.update', $practiceQuestion->id) }}" method="POST">
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('admin.practice-questions.update', $question->id) }}" method="POST">
         @csrf
         @method('PUT')
 
+        {{-- Grade --}}
         <div class="mb-3">
-            <label for="grade_id" class="form-label">Grade</label>
-            <select name="grade_id" id="grade_id" class="form-control" required>
+            <label class="form-label">Grade</label>
+            <select name="grade_id" class="form-select" required>
                 <option value="">Select Grade</option>
                 @foreach($grades as $grade)
-                    <option value="{{ $grade->id }}" {{ (old('grade_id') ?? $practiceQuestion->grade_id) == $grade->id ? 'selected' : '' }}>
+                    <option value="{{ $grade->id }}" {{ $grade->id == $question->grade_id ? 'selected' : '' }}>
                         {{ $grade->name }}
                     </option>
                 @endforeach
             </select>
-            @error('grade_id') <small class="text-danger">{{ $message }}</small> @enderror
         </div>
 
+        {{-- Topic --}}
         <div class="mb-3">
-            <label for="topic_id" class="form-label">Topic</label>
-            <select name="topic_id" id="topic_id" class="form-control" required>
+            <label class="form-label">Topic</label>
+            <select name="topic_id" class="form-select" required>
                 <option value="">Select Topic</option>
                 @foreach($topics as $topic)
-                    <option value="{{ $topic->id }}" {{ (old('topic_id') ?? $practiceQuestion->topic_id) == $topic->id ? 'selected' : '' }}>
+                    <option value="{{ $topic->id }}" {{ $topic->id == $question->topic_id ? 'selected' : '' }}>
                         {{ $topic->title }}
                     </option>
                 @endforeach
             </select>
-            @error('topic_id') <small class="text-danger">{{ $message }}</small> @enderror
         </div>
 
+        {{-- Question Text --}}
         <div class="mb-3">
-            <label for="question_text" class="form-label">Question Text</label>
-            <textarea name="question_text" id="question_text" class="form-control" rows="3" required>{{ old('question_text') ?? $practiceQuestion->question_text }}</textarea>
-            @error('question_text') <small class="text-danger">{{ $message }}</small> @enderror
+            <label class="form-label">Question</label>
+            <textarea name="question_text" class="form-control" rows="3" required>{{ old('question_text', $question->question_text) }}</textarea>
         </div>
 
+        {{-- Question Type --}}
         <div class="mb-3">
-            <label for="options" class="form-label">Options (JSON Array)</label>
-            <textarea name="options" id="options" class="form-control" rows="3" required>{{ old('options') ?? json_encode($practiceQuestion->options) }}</textarea>
-            @error('options') <small class="text-danger">{{ $message }}</small> @enderror
+            <label class="form-label">Question Type</label>
+            <select name="question_type" class="form-select" required id="questionType">
+                <option value="radio" {{ $question->question_type == 'radio' ? 'selected' : '' }}>Single Choice</option>
+                <option value="checkbox" {{ $question->question_type == 'checkbox' ? 'selected' : '' }}>Multiple Choice</option>
+            </select>
         </div>
 
+        {{-- Options --}}
         <div class="mb-3">
-            <label for="correct_answer" class="form-label">Correct Answer</label>
-            <input type="text" name="correct_answer" id="correct_answer" class="form-control" value="{{ old('correct_answer') ?? $practiceQuestion->correct_answer }}" required>
-            @error('correct_answer') <small class="text-danger">{{ $message }}</small> @enderror
+            <label class="form-label">Options</label>
+            <div id="optionsContainer">
+                @foreach($question->options as $i => $opt)
+                    <div class="input-group mb-2">
+                        @if($question->question_type === 'radio')
+                            <div class="input-group-text">
+                                <input type="radio" name="correct_option" value="{{ $i }}" {{ $opt->is_correct ? 'checked' : '' }}>
+                            </div>
+                        @else
+                            <div class="input-group-text">
+                                <input type="checkbox" name="correct_options[]" value="{{ $i }}" {{ $opt->is_correct ? 'checked' : '' }}>
+                            </div>
+                        @endif
+                        <input type="text" name="options[]" class="form-control" value="{{ $opt->option_text }}" required>
+                    </div>
+                @endforeach
+            </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">Update Question</button>
+        {{-- Submit --}}
+        <button type="submit" class="btn btn-success">Update Question</button>
+        <a href="{{ route('admin.practice-questions.index') }}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 
+{{-- Script to toggle input type when question type changes --}}
 <script>
-    // Same AJAX dynamic topics code as in create form
-    document.getElementById('grade_id').addEventListener('change', function() {
-        let gradeId = this.value;
-        fetch(`/admin/topics-by-grade/${gradeId}`)
-            .then(response => response.json())
-            .then(data => {
-                let topicSelect = document.getElementById('topic_id');
-                topicSelect.innerHTML = '<option value="">Select Topic</option>';
-                data.forEach(topic => {
-                    let option = document.createElement('option');
-                    option.value = topic.id;
-                    option.text = topic.title;
-                    topicSelect.appendChild(option);
-                });
-            });
+document.getElementById('questionType').addEventListener('change', function () {
+    let type = this.value;
+    document.querySelectorAll('#optionsContainer .input-group-text input').forEach(input => {
+        input.type = (type === 'radio') ? 'radio' : 'checkbox';
+        input.name = (type === 'radio') ? 'correct_option' : 'correct_options[]';
     });
+});
 </script>
 @endsection

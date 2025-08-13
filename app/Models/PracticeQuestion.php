@@ -9,11 +9,8 @@ class PracticeQuestion extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['grade_id', 'topic_id', 'question_text', 'options', 'correct_answer'];
+    protected $fillable = ['grade_id', 'topic_id', 'question_text', 'question_type'];
 
-    protected $casts = [
-        'options' => 'array',
-    ];
 
     public function grade() {
         return $this->belongsTo(Grade::class);
@@ -21,5 +18,10 @@ class PracticeQuestion extends Model
 
     public function topic() {
         return $this->belongsTo(Topic::class);
+    }
+
+    public function options()
+    {
+        return $this->hasMany(PracticeOption::class);
     }
 }

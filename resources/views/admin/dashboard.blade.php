@@ -21,16 +21,6 @@
     <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white border-bottom" style="left: 16rem; width: calc(100% - 16rem); z-index: 1100;">
         <div class="container-fluid">
             <span class="navbar-brand">Dashboard</span>
-            <div class="dropdown ms-auto">
-                <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown">
-                    Admin
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item" href="#">Profile</a></li>
-                    <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a>
-                    </li>
-                </ul>
-            </div>
         </div>
     </nav>
 

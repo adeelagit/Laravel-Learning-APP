@@ -64,6 +64,19 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('/courses', CourseController::class);
 });
 
-Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')->group(function () {
+    Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/games', [GameController::class, 'studentGames'])->name('games.index');
+    Route::get('/lessons', [LessonContentController::class,'studentLessons'])->name('lessons.index');
+
+    // Practice Questions
+    Route::get('/practice-questions', [PracticeQuestionController::class,'studentPracticeQuestions'])->name('practice-questions');
+    Route::post('/practice-questions/submit', [PracticeQuestionController::class,'submit'])->name('practice-questions.submit');
+
+
+    // Quizzes
+    Route::get('/quizzes', [QuizController::class,'StudentIndex'])->name('quizzes');
+    Route::get('/quiz/{quiz}', [QuizController::class,'show'])->name('quiz.show');
+    Route::post('/quiz/{quiz}', [QuizController::class,'submit'])->name('quiz.submit');
 });

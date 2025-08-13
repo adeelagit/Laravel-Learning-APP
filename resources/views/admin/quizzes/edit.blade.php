@@ -33,7 +33,7 @@
                 <option value="">Select Topic</option>
                 @foreach($topics as $topic)
                     <option value="{{ $topic->id }}" {{ (old('topic_id') ?? $quiz->topic_id) == $topic->id ? 'selected' : '' }}>
-                        {{ $topic->name }}
+                        {{ $topic->title }}
                     </option>
                 @endforeach
             </select>
@@ -68,7 +68,7 @@
                 data.forEach(topic => {
                     let option = document.createElement('option');
                     option.value = topic.id;
-                    option.text = topic.name;
+                    option.text = topic.title;
                     topicSelect.appendChild(option);
                 });
             });

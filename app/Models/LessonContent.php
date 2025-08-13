@@ -20,6 +20,6 @@ class LessonContent extends Model
 
     public function skillType()
     {
-        return $this->belongsTo(SkillType::class);
+        return $this->belongsTo(SkillType::class,'skill_type_id','id');
     }
 }

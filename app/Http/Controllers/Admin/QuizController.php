@@ -8,6 +8,7 @@ use App\Models\Grade;
 use App\Models\Topic;
 use App\Models\PracticeQuestion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuizController extends Controller
 {
@@ -71,5 +72,41 @@ class QuizController extends Controller
     {
         $quiz->delete();
         return redirect()->route('admin.quizzes.index')->with('success', 'Quiz deleted successfully.');
+    }
+
+    public function StudentIndex(){
+        $grade = Auth::user()->grade;
+        $gradeId = Grade::where('name',$grade)->pluck('id');
+        
+        $quizzes = Quiz::where('grade_id', $gradeId)->latest()->get();
+        return view('student.quizzes.index', compact('quizzes'));
+    }
+
+    public function show(Quiz $quiz)
+    {
+        $quiz->load('questions.options');
+        return view('student.quizzes.show', compact('quiz'));
+    }
+
+    public function submit(Request $request, Quiz $quiz)
+    {
+        $quiz->load('questions.options');
+        $score = 0;
+
+        foreach($quiz->questions as $question){
+            $answer = $request->input('question_'.$question->id);
+            $correctOptions = $question->options->where('is_correct',1)->pluck('id')->toArray();
+
+            if($question->question_type == 'radio' && in_array($answer, $correctOptions)){
+                $score++;
+            } elseif($question->question_type == 'checkbox'){
+                $submitted = is_array($answer) ? $answer : [];
+                if(array_diff($correctOptions, $submitted) === [] && array_diff($submitted, $correctOptions) === []){
+                    $score++;
+                }
+            }
+        }
+
+        return redirect()->route('student.quizzes')->with('success', "You scored $score out of ".$quiz->questions->count());
     }
 }
