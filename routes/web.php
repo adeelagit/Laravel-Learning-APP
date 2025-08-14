@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Admin\PracticeQuestionController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\LessonContentController;
 
 /*
@@ -61,6 +62,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('/quizzes', QuizController::class);
     Route::resource('games', GameController::class);
 
+    Route::get('/feedbacks', [FeedbackController::class, 'adminIndex'])->name('feedbacks.index');
+    Route::delete('/feedbacks/{feedback}', [FeedbackController::class, 'destroy'])->name('feedbacks.destroy');
+    Route::get('/feedbacks/{feedback}/reply', [FeedbackController::class,'replyForm'])->name('feedbacks.reply');
+    Route::post('/feedbacks/{feedback}/reply', [FeedbackController::class,'replySubmit'])->name('feedbacks.reply.submit');
+
+
     Route::resource('/courses', CourseController::class);
 });
 
@@ -79,4 +86,7 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
     Route::get('/quizzes', [QuizController::class,'StudentIndex'])->name('quizzes');
     Route::get('/quiz/{quiz}', [QuizController::class,'show'])->name('quiz.show');
     Route::post('/quiz/{quiz}', [QuizController::class,'submit'])->name('quiz.submit');
+
+    Route::get('/feedback', [FeedbackController::class,'index'])->name('feedback');
+    Route::post('/feedback', [FeedbackController::class,'store'])->name('feedback.store');
 });

@@ -27,9 +27,10 @@
             📊 Quizzes
         </a>
 
-        <a href="" class="nav-link text-white">
-            <i class="fas fa-chart-line me-2"></i> Progress
+        <a href="{{ route('student.feedback') }}" class="nav-link {{ request()->routeIs('student.feedback') ? 'active' : '' }}">
+            💬 Feedback
         </a>
+        
         <a href="" class="nav-link text-white">
             <i class="fas fa-award me-2"></i> Certificates
         </a>

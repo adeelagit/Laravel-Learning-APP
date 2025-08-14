@@ -57,7 +57,6 @@ aside.sidebar nav a.nav-link.active {
     background-color: #f8f9fa;
     padding-left: 2rem;
     padding-right: 2rem;
-    padding-top: 70px; /* height of navbar + some spacing */
 }
 
 .game-card {
@@ -80,3 +79,93 @@ aside.sidebar nav a.nav-link.active {
 .card-text {
     flex-grow: 1; 
 }
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(270deg, #4e73df, #1cc88a, #36b9cc, #f6c23e);
+    background-size: 800% 800%;
+    animation: gradientBG 12s ease infinite;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.welcome-heading {
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+.welcome-subtext {
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.banner-icon {
+    opacity: 0.95;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* Latest Lessons */
+.latest-lessons-card {
+    background-color: rgb(200, 200, 236);
+}
+.lesson-slide img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+/* Games Section */
+.games-section {
+    background: linear-gradient(180deg, #02b976, #93d1da);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.game-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 10px;
+}
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Gradient Animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.badge-new {
+    font-size: 0.75rem;
+    padding: 0.35em 0.6em;
+    border-radius: 0.5rem;
+}
+
+.lesson-card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.lesson-icon {
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Filter Hover Effect */
+.filter-hover {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.filter-hover:hover, 
+.filter-hover:focus {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-color: #4e73df;
+}
+

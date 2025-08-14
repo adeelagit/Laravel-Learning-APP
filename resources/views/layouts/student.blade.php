@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
     <link href="{{ asset('css/student.css') }}" rel="styleSheet">
 </head>
 <body>
@@ -16,18 +18,6 @@
     <aside class="sidebar">
         @include('layouts.student-sidebar')
     </aside>
-
-     <!-- Top Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top border-bottom">
-        <div class="container-fluid d-flex">
-            <div class="ms-auto">
-                <span class="navbar-brand text-white">
-                    <i class="fas fa-graduation-cap me-2"></i> Student Success Hub
-                    <small>Welcome back, {{ Auth::user()->name }} 👋</small>
-                </span>
-            </div>
-        </div>
-    </nav>
 
     <!-- Main Content -->
     <div class="main-content">

@@ -7,6 +7,7 @@ use App\Models\Quiz;
 use App\Models\Grade;
 use App\Models\Topic;
 use App\Models\PracticeQuestion;
+use App\Models\QuizAttempt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -106,6 +107,14 @@ class QuizController extends Controller
                 }
             }
         }
+
+        // Save quiz attempt
+        QuizAttempt::create([
+            'quiz_id' => $quiz->id,
+            'student_id' => auth()->id(),
+            'score' => $score,
+            'total_questions' => $quiz->questions->count(),
+        ]);
 
         return redirect()->route('student.quizzes')->with('success', "You scored $score out of ".$quiz->questions->count());
     }

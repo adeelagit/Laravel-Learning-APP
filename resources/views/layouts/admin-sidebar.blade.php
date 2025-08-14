@@ -39,6 +39,10 @@
             <i class="fas fa-gamepad"></i> Games
         </a>
 
+        <a href="{{ route('admin.feedbacks.index') }}" class="nav-link {{ request()->routeIs('admin.feedbacks.*') ? 'active fw-bold bg-white text-dark rounded' : '' }}">
+            💬 Student Feedback
+        </a>
+
         {{-- <a href="{{ route('admin.courses.index') }}"
            class="block py-2 px-4 rounded hover:bg-indigo-100 {{ request()->routeIs('admin.courses.*') ? 'bg-indigo-200 font-semibold' : '' }}">
             📚 Courses
