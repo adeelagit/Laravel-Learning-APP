@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Feedback;
+use App\Notifications\FeedbackReplied;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 class FeedbackController extends Controller
 {
@@ -65,6 +67,10 @@ class FeedbackController extends Controller
             'admin_reply' => $request->admin_reply,
             'status' => 'addressed'
         ]);
+
+        
+        // Send notification to student
+        $feedback->student->notify(new FeedbackReplied($feedback));
 
         return redirect()->route('admin.feedbacks.index')->with('success', 'Feedback replied successfully.');
     }
