@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Admin\PracticeQuestionController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\LessonContentController;
 
@@ -29,6 +30,8 @@ Route::get('/', function () {
 
 require __DIR__.'/auth.php';
 
+Route::get('/admin/register', [RegisteredUserController::class, 'adminCreate'])->name('admin.create');
+Route::post('/admin/register', [RegisteredUserController::class, 'adminStore'])->name('admin.register');
 
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
 Route::post('/login', [AuthenticatedSessionController::class, 'store']);

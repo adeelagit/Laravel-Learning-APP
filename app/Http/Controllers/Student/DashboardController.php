@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\Feedback;
 use App\Models\Game;
 use App\Models\Grade;
 use App\Models\LessonContent;
@@ -42,7 +43,8 @@ class DashboardController extends Controller
             $topicQuizzes = $quizzes->where('topic_id', $topic->id);
             $total = $topicQuizzes->count();
             $completed = 0;
-            foreach($topicQuizzes as $quiz) {
+            if($total > 0){
+                foreach($topicQuizzes as $quiz) {
                 if(isset($quizAttempts[$quiz->id])) $completed++;
             }
             $percent = $total > 0 ? round(($completed / $total) * 100) : 0;
@@ -52,9 +54,15 @@ class DashboardController extends Controller
                 'completed' => $completed,
                 'percent' => $percent
             ];
+            }
+            
         }
+        $unreadFeedbackCount = Feedback::where('student_id', Auth::id())
+                                ->where('status','addressed')
+                                ->where('is_read', false)
+                                ->count();
 
-        return view('student.dashboard', compact('latestLessons', 'games','practiceQuestions','quizzes','quizAttempts','topicProgress'));
+        return view('student.dashboard', compact('latestLessons', 'games','practiceQuestions','quizzes','quizAttempts','topicProgress','unreadFeedbackCount'));
     
     }
 }

@@ -43,52 +43,6 @@
             💬 Student Feedback
         </a>
 
-        {{-- <a href="{{ route('admin.courses.index') }}"
-           class="block py-2 px-4 rounded hover:bg-indigo-100 {{ request()->routeIs('admin.courses.*') ? 'bg-indigo-200 font-semibold' : '' }}">
-            📚 Courses
-        </a>
-
-        <a href="{{ route('admin.quizzes.index') }}"
-           class="block py-2 px-4 rounded hover:bg-indigo-100 {{ request()->routeIs('admin.quizzes.*') ? 'bg-indigo-200 font-semibold' : '' }}">
-            ❓ Quizzes
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            👩‍🏫 Teachers
-        </a>
-
-        
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            📖 Lessons
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            📊 Reports
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            🎮 Gamification
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            🔔 Notifications
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            ⚙️ Settings
-        </a>
-
-        <a href="#"
-           class="block py-2 px-4 rounded hover:bg-indigo-100">
-            💬 Feedback
-        </a> --}}
-
         <a href="{{ route('logout') }}"
            onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
            class="block py-2 px-4 rounded hover:bg-red-100 text-red-600">

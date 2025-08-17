@@ -23,6 +23,10 @@ class RegisteredUserController extends Controller
         return view('auth.register');
     }
 
+    public function adminCreate(){
+        return view('auth.admin_register');
+    }
+
     /**
      * Handle an incoming registration request.
      *
@@ -52,5 +56,28 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         return redirect(RouteServiceProvider::HOME);
+    }
+
+    public function adminStore(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ]);
+
+        $user = new User;
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
+        $user->role = 'admin';
+        $user->grade = 0;
+        $user->save();
+
+        event(new Registered($user));
+
+        Auth::login($user);
+
+        return redirect()->route('admin.dashboard');
     }
 }

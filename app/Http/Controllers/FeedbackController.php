@@ -14,6 +14,12 @@ class FeedbackController extends Controller
     {
         // Optionally show past feedback
         $feedbacks = Feedback::where('student_id', Auth::id())->latest()->get();
+
+        Feedback::where('student_id', Auth::id())
+        ->where('status','addressed')
+        ->where('is_read', false)
+        ->update(['is_read' => true]);
+        
         return view('student.feedback.index', compact('feedbacks'));
     }
 

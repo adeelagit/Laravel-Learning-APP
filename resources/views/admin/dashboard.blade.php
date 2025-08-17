@@ -17,17 +17,10 @@
         @include('layouts.admin-sidebar')
     </aside>
 
-     <!-- Top Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white border-bottom" style="left: 16rem; width: calc(100% - 16rem); z-index: 1100;">
-        <div class="container-fluid">
-            <span class="navbar-brand">Dashboard</span>
-        </div>
-    </nav>
-
     <!-- Main Content -->
     <div class="main-content">
         <!-- Page Content -->
-        <main class="p-4">
+        <main class="p-2">
             @if(session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif

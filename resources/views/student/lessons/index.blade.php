@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    <div class="row mt-3 p-3 bg-secondary" id="lessonContainer">
+    <div class="row mt-3 p-3" id="lessonContainer" style="background-color:#d0d3d7">
         @forelse($lessons as $lesson)
             <div class="col-md-4 mb-3">
                 <div class="card lesson-card h-100 border-0 shadow-md text-center p-3">
@@ -50,7 +50,7 @@
                 </div>
             </div>
         @empty
-            <p>No lessons available for your grade.</p>
+            <p class="">No lessons available for your grade.</p>
         @endforelse
     </div>
 </div>

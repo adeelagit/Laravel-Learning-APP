@@ -123,7 +123,7 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="text-white-50 fst-italic">No games available for your grade yet.</p>
+                        <p class="text-white fst-italic">No games available for your grade yet.</p>
                     @endif
                 </div>
             </div>

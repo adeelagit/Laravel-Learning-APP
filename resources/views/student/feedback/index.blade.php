@@ -26,24 +26,28 @@
     </div>
 
     <h4>Past Feedback</h4>
-
-    @foreach($feedbacks as $f)
-        <div class="card mb-2 shadow-sm">
-            <div class="card-body">
-                <span class="badge {{ $f->status == 'addressed' ? 'bg-success' : 'bg-warning text-dark' }}">
-                    {{ ucfirst($f->status) }}
-                </span>
-                <span class="">{{ ucfirst($f->type) }}</span>
-                <p class="mt-1">{{ $f->message }}</p>
-                @if($f->admin_reply)
-                    <div class="alert alert-info mt-2">
-                        <strong>Admin Reply:</strong> {{ $f->admin_reply }}
-                    </div>
-                @endif
-                <small class="text-muted">{{ $f->created_at->format('d M Y H:i') }}</small>
+    @if($feedbacks && $feedbacks->count())
+        @foreach($feedbacks as $f)
+            <div class="card mb-2 shadow-sm">
+                <div class="card-body">
+                    <span class="badge {{ $f->status == 'addressed' ? 'bg-success' : 'bg-warning text-dark' }}">
+                        {{ ucfirst($f->status) }}
+                    </span>
+                    <span class="">{{ ucfirst($f->type) }}</span>
+                    <p class="mt-1">{{ $f->message }}</p>
+                    @if($f->admin_reply)
+                        <div class="alert alert-info mt-2">
+                            <strong>Admin Reply:</strong> {{ $f->admin_reply }}
+                        </div>
+                    @endif
+                    <small class="text-muted">{{ $f->created_at->format('d M Y H:i') }}</small>
+                </div>
             </div>
-        </div>
-        
-    @endforeach
+            
+        @endforeach
+    @else
+        <P>{{ 'No feedback yet.'}}</p>
+    @endif
+
 </div>
 @endsection

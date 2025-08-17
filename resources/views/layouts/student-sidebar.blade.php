@@ -27,15 +27,13 @@
             📊 Quizzes
         </a>
 
-        <a href="{{ route('student.feedback') }}" class="nav-link {{ request()->routeIs('student.feedback') ? 'active' : '' }}">
+        <a href="{{ route('student.feedback') }}" class="nav-link {{ request()->routeIs('student.feedback') ? 'active' : '' }} position-relative">
             💬 Feedback
-        </a>
-        
-        <a href="" class="nav-link text-white">
-            <i class="fas fa-award me-2"></i> Certificates
-        </a>
-        <a href="" class="nav-link text-white">
-            <i class="fas fa-cog me-2"></i> Settings
+            @if(isset($unreadFeedbackCount) && $unreadFeedbackCount > 0)
+            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+                {{ $unreadFeedbackCount }}
+            </span>
+        @endif
         </a>
 
         <a href="{{ route('logout') }}"

@@ -39,13 +39,27 @@
             @error('topic_id') <small class="text-danger">{{ $message }}</small> @enderror
         </div>
 
+        
         <div class="mb-3">
-            <label for="questions" class="form-label">Select Questions</label>
-            <select name="questions[]" id="questions" class="form-control" multiple size="8" required>
+        <label for="questions" class="form-label">Select Questions</label>
+
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start" type="button" id="dropdownQuestions" data-bs-toggle="dropdown" aria-expanded="false">
+                Select Questions
+            </button>
+            <ul class="dropdown-menu w-100 p-2" aria-labelledby="dropdownQuestions" style="max-height: 250px; overflow-y: auto;">
                 @foreach($questions as $question)
-                    <option value="{{ $question->id }}">{{ $question->question_text }}</option>
+                    <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="{{ $question->id }}" id="question{{ $question->id }}" name="questions[]" 
+                            @if(in_array($question->id, old('questions', $selectedQuestions ?? []))) checked @endif>
+                        <label class="form-check-label" for="question{{ $question->id }}">
+                            {{ $question->question_text }}
+                        </label>
+                    </li>
                 @endforeach
-            </select>
+            </ul>
+            </div>
+
             @error('questions') <small class="text-danger">{{ $message }}</small> @enderror
         </div>
 
@@ -54,7 +68,7 @@
 </div>
 
 <script>
-    // Optional: update topics dropdown on grade change (same as previous)
+    // update topics dropdown on grade change
     document.getElementById('grade_id').addEventListener('change', function() {
         let gradeId = this.value;
         fetch(`/admin/topics-by-grade/${gradeId}`)
@@ -69,6 +83,19 @@
                     topicSelect.appendChild(option);
                 });
             });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const dropdown = document.getElementById('dropdownQuestions');
+        const checkboxes = document.querySelectorAll('input[name="questions[]"]');
+
+        function updateButtonText() {
+            const selected = Array.from(checkboxes).filter(c => c.checked).length;
+            dropdown.textContent = selected ? `${selected} question(s) selected` : 'Select Questions';
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateButtonText));
+        updateButtonText(); // initialize
     });
 </script>
 @endsection
