@@ -31,13 +31,17 @@ Admin can manage the learning platform via a sidebar navigation:
 - Secure **logout** 
 
 
-*Url of Admin logIn register form:*
+*Url of Admin register form:*
 
 http://127.0.0.1:8000/admin/register
 
 
-*Url of student logIn and register:*
+*Url of student register form:*
 http://127.0.0.1:8000/register  - for register 
 
-http://127.0.0.1:8000/login  - for  login
+*Url of student and admin login form:*
+
+http://127.0.0.1:8000/  - for  login student and admin
+
+http://127.0.0.1:8000/login  - for  login student and admin
 

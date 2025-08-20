@@ -19,7 +19,7 @@
                 <div class="flex items-center space-x-4">
                     @guest
                         <!-- Login -->
-                        <a href="{{ route('login') }}" 
+                        <a href="{{ route('user.login') }}" 
                         class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg 
                                 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             Login
@@ -31,20 +31,7 @@
                                 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             Register
                         </a>
-                    @else
-                        <!-- If logged in -->
-                        <a href="{{ route('dashboard') }}" 
-                        class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600">
-                            Dashboard
-                        </a>
-
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" 
-                                    class="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800">
-                                Logout
-                            </button>
-                        </form>
+                    
                     @endguest
                 </div>
             </div>

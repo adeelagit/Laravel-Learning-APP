@@ -33,7 +33,7 @@ require __DIR__.'/auth.php';
 Route::get('/admin/register', [RegisteredUserController::class, 'adminCreate'])->name('admin.create');
 Route::post('/admin/register', [RegisteredUserController::class, 'adminStore'])->name('admin.register');
 
-Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('user.login');
 Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
